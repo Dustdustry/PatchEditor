@@ -53,6 +53,13 @@ public class ContentEditor extends PatchEditor{
         }).tooltip("@patch-editor.readOnly");
     }
 
+    @Override
+    protected void rebuild(){
+        super.rebuild();
+
+        title.setText("@content-editor"); // TODO: emm...
+    }
+
     @Deprecated
     @Override
     public void edit(EditorPatch patch){
