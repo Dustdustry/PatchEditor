@@ -39,6 +39,11 @@ public class ObjectExample{
         if(MappableContent.class.isAssignableFrom(type)){
             if(newContent){
                 example = getContentExample(type);
+
+                // Return null if initialization of the new content fails.
+                if(example == null){
+                    return null;
+                }
             }else{
                 ContentType contentType = PatchJsonIO.classContentType(type);
                 if(contentType == null) return null;
@@ -72,7 +77,8 @@ public class ObjectExample{
         try{
             Constructor<?> cons = type.getConstructor(String.class);
             content = (MappableContent)cons.newInstance("patch-editor-example");
-        }catch(Exception ignored){
+        }catch(Exception e){
+            Log.err(e);
             return null;
         }
 
