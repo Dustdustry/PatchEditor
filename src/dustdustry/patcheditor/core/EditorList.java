@@ -158,6 +158,10 @@ public class EditorList{
         return entries.toSeq();
     }
 
+    public static Seq<String> getCacheLayerNames(){
+        return PatchJsonIO.getKeyEntryMap(CacheLayer.class).keys().toSeq();
+    }
+
     public enum UnitConstructorType{
         flying(UnitEntity.class),
         mech(MechUnit.class),

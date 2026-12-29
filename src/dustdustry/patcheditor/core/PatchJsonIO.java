@@ -83,7 +83,7 @@ public class PatchJsonIO{
     }
 
     public static <T> ObjectMap<String, T> getKeyEntryMap(Class<T> type){
-        return getKeyEntryMap(type, keyFieldsClasses.get(type));
+        return getKeyEntryMap(type, keyFieldsClasses.get(type, type));
     }
 
     @SuppressWarnings("unchecked")
